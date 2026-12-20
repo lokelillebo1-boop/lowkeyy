@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLE LAB</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 24px 6%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+.hero {
+  padding: 90px 6%;
+  background: linear-gradient(120deg,#242424,#101010);
+}
+h1 {
+  font-size: clamp(48px,9vw,100px);
+  margin: 0;
+}
+.accent { color: #d5ff3f; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  padding: 40px 6%;
+}
+article {
+  background: #202020;
+  padding: 28px;
+  border-radius: 12px;
+}
+.symbol { font-size: 70px; }
+button {
+  background: #d5ff3f;
+  border: 0;
+  padding: 14px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>SOLE LAB®</strong>
+  <span>Handlekurv (<span id="count">0</span>)</span>
+</header>
+<section class="hero">
+  <p class="accent">SNEAKER CARE / 001</p>
+  <h1>KEEP IT<br><span class="accent">CLEAN.</span></h1>
+  <p>Gi sneakersene dine et nytt liv.</p>
+  <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    Utforsk produkter
+  </button>
+</section>
+<section class="products" id="shop">
+  <article>
+    <div class="symbol">🧴</div>
+    <h2>Essential Cleaner</h2>
+    <p>149 kr</p>
+    <button onclick="add()">Legg til</button>
+  </article>
+  <article>
+    <div class="symbol">🧽</div>
+    <h2>Premium Brush</h2>
+    <p>99 kr</p>
+    <button onclick="add()">Legg til</button>
+  </article>
+  <article>
+    <div class="symbol">👟</div>
+    <h2>Complete Care Kit</h2>
+    <p>249 kr</p>
+    <button onclick="add()">Legg til</button>
+  </article>
+</section>
+<footer>SOLE LAB © 2026 — Kun en testbutikk.</footer>
+<script>
+let count = 0;
+function add() {
+  document.getElementById('count').textContent = ++count;
+}
+</script>
+</body>
+</html>
